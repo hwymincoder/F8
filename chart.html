@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Biểu đồ lượt xem</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h2>Biểu đồ lượt xem 28 ngày qua</h2>
+  <canvas id="viewsChart" width="800" height="400"></canvas>
+
+  <script>
+    // 📅 Tạo danh sách 28 ngày gần nhất (tính từ hôm nay lùi về)
+    function getLast28Days() {
+      const days = [];
+      const today = new Date();
+      for (let i = 27; i >= 0; i--) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - i);
+        const day = d.getDate().toString().padStart(2, '0');
+        const month = (d.getMonth() + 1).toString().padStart(2, '0');
+        days.push(`${day}/${month}`);
+      }
+      return days;
+    }
+
+    const labels = getLast28Days();
+
+    // 📊 Tạo dữ liệu giả cho 28 ngày
+    const viewsData = Array.from({length: 28}, () => Math.floor(Math.random() * 3000) + 500);
+
+    const ctx = document.getElementById('viewsChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Số lượt xem',
+          data: viewsData,
+          borderColor: 'rgba(0, 200, 255, 1)',
+          backgroundColor: 'rgba(0, 200, 255, 0.1)',
+          fill: true,
+          tension: 0.3,
+          pointRadius: 4
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: 'Lượt xem' }
+          },
+          x: {
+            title: { display: true, text: 'Ngày' }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard Quản Trị Hệ Thống Bán Hàng Pizza</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        background: #181818;
+        color: #fff;
+        font-family: "Segoe UI", Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+      .sidebar {
+        width: 220px;
+        background: #212121;
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        padding-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .sidebar .avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: #333;
+        margin: 0 auto 20px auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        color: #bbb;
+      }
+      .sidebar nav {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-left: 20px;
+      }
+      .sidebar nav a {
+        color: #bbb;
+        text-decoration: none;
+        padding: 8px 0;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+      .sidebar nav a.active,
+      .sidebar nav a:hover {
+        background: #383838;
+        color: #fff;
+      }
+      .main {
+        margin-left: 240px;
+        padding: 32px 40px 32px 40px;
+        min-height: 100vh;
+        background: #181818;
+      }
+      .header {
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+      .sub-header {
+        color: #aaa;
+        font-size: 16px;
+        margin-bottom: 30px;
+      }
+      .stats-container {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+      .stat-box {
+        background: #232323;
+        border-radius: 10px;
+        padding: 18px 24px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 160px;
+      }
+      .stat-title {
+        color: #aaa;
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+      .stat-value {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 4px;
+      }
+      .stat-change {
+        color: #4caf50;
+        font-size: 13px;
+      }
+      .dashboard-content {
+        display: flex;
+        gap: 24px;
+      }
+      .main-panel {
+        flex: 2;
+      }
+      .side-panel {
+        flex: 1;
+        background: #232323;
+        border-radius: 10px;
+        padding: 18px 20px;
+        min-width: 280px;
+        max-width: 340px;
+        height: fit-content;
+      }
+      .panel-title {
+        font-size: 17px;
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+      .panel-section {
+        margin-bottom: 18px;
+      }
+      .chart-box {
+        background: #232323;
+        border-radius: 10px;
+        padding: 18px 24px;
+        margin-bottom: 24px;
+      }
+      .chart-title {
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+      .orders-table,
+      .products-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 18px;
+      }
+      .orders-table th,
+      .orders-table td,
+      .products-table th,
+      .products-table td {
+        padding: 8px 6px;
+        text-align: left;
+        border-bottom: 1px solid #333;
+        font-size: 14px;
+      }
+      .orders-table th,
+      .products-table th {
+        color: #aaa;
+        font-weight: 500;
+      }
+      .review-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .review-list li {
+        margin-bottom: 8px;
+        font-size: 14px;
+        color: #eee;
+      }
+      .menu-section {
+        margin-top: 30px;
+      }
+      .menu-title {
+        color: #aaa;
+        font-size: 15px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+      @media (max-width: 900px) {
+        .main {
+          margin-left: 0;
+          padding: 16px;
+        }
+        .sidebar {
+          display: none;
+        }
+        .dashboard-content {
+          flex-direction: column;
+        }
+        .side-panel {
+          max-width: 100%;
+          margin-top: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <div class="avatar">🍕</div>
+      <nav>
+        <a href="#" class="active">Số liệu phân tích</a> 
+        <a href="#">Item</a>
+        <a href="#">Category</a> 
+        <a href="#">Voucher</a>
+        <a href="#">Staff</a> 
+        <a href="#">Khiếu nại</a> 
+        <a href="#">Kho hàng</a>
+      </nav>
+    </div>
+    <div class="main">
+      <div class="header">Số liệu phân tích về hệ thống bán hàng pizza</div>
+      <div class="sub-header">Hệ thống có 1.250 đơn hàng trong 28 ngày qua</div>
+      <div class="stats-container">
+        <div class="stat-box">
+          <div class="stat-title">Đơn hàng</div>
+          <div class="stat-value">1,250</div>
+          <div class="stat-change">+8%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-title">Doanh thu</div>
+          <div class="stat-value">250,000,000₫</div>
+          <div class="stat-change">+12%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-title">Khách hàng mới</div>
+          <div class="stat-value">320</div>
+          <div class="stat-change">+15</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-title">Đánh giá trung bình</div>
+          <div class="stat-value">4.8/5</div>
+          <div class="stat-change">+0.1</div>
+        </div>
+      </div>
+      <div class="dashboard-content">
+        <div class="main-panel">
+          <div class="chart-box">
+            <div class="chart-title">
+              Biểu đồ doanh số theo ngày (28 ngày qua)
+            </div>
+            <img
+              src="https://placehold.co/600x120/232323/aaa?text=Biểu+đồ+doanh+số"
+              alt="Biểu đồ doanh số"
+              style="width: 100%; border-radius: 8px"
+            />
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">Đơn hàng gần đây</div>
+            <table class="orders-table">
+              <tr>
+                <th>Khách hàng</th>
+                <th>Sản phẩm</th>
+                <th>Trạng thái</th>
+                <th>Thời gian</th>
+              </tr>
+              <tr>
+                <td>Nguyễn Văn A</td>
+                <td>Pizza Hải Sản</td>
+                <td>Đang giao</td>
+                <td>09:15</td>
+              </tr>
+              <tr>
+                <td>Trần Thị B</td>
+                <td>Pizza Bò</td>
+                <td>Đã giao</td>
+                <td>08:50</td>
+              </tr>
+              <tr>
+                <td>Lê Văn C</td>
+                <td>Pizza Gà</td>
+                <td>Đang xử lý</td>
+                <td>08:40</td>
+              </tr>
+            </table>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">Sản phẩm bán chạy</div>
+            <table class="products-table">
+              <tr>
+                <th>Sản phẩm</th>
+                <th>Số lượng bán</th>
+              </tr>
+              <tr>
+                <td>Pizza Hải Sản</td>
+                <td>320</td>
+              </tr>
+              <tr>
+                <td>Pizza Bò</td>
+                <td>280</td>
+              </tr>
+              <tr>
+                <td>Pizza Gà</td>
+                <td>210</td>
+              </tr>
+            </table>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">Đánh giá mới nhất</div>
+            <ul class="review-list">
+              <li>"Pizza ngon, giao hàng nhanh!" - 5★</li>
+              <li>"Đóng gói đẹp, nhân viên thân thiện." - 4★</li>
+              <li>"Pizza hơi nguội, nhưng vị vẫn ổn." - 4★</li>
+            </ul>
+          </div>
+        </div>
+        <div class="side-panel">
+          <div class="panel-title">Thời gian thực</div>
+          <div class="panel-section">
+            <div>Khách hàng đang truy cập: <b>18</b></div>
+            <div>Đơn hàng đang xử lý: <b>6</b></div>
+            <div>Đơn hàng giao thành công hôm nay: <b>45</b></div>
+          </div>
+          <div class="panel-section">
+            <div
+              class="panel-title"
+              style="font-size: 15px; margin-bottom: 8px"
+            >
+              Biểu đồ truy cập
+            </div>
+            <img
+              src="https://placehold.co/260x60/232323/aaa?text=Biểu+đồ+truy+cập"
+              alt="Biểu đồ truy cập"
+              style="width: 100%; border-radius: 6px"
+            />
+          </div>
+          <div class="panel-section">
+            <div
+              class="panel-title"
+              style="font-size: 15px; margin-bottom: 8px"
+            >
+              Nội dung mới nhất
+            </div>
+            <img
+              src="https://placehold.co/260x60/232323/aaa?text=Pizza+Mới"
+              alt="Pizza mới"
+              style="width: 100%; border-radius: 6px; margin-bottom: 6px"
+            />
+            <img
+              src="https://placehold.co/260x60/232323/aaa?text=Khuyến+Mãi"
+              alt="Khuyến mãi"
+              style="width: 100%; border-radius: 6px"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="menu-section">
+        <div class="menu-title">Menu quản trị</div>
+        <ul
+          style="
+            color: #bbb;
+            font-size: 14px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+          "
+        >
+          <li>Tổng quan</li>
+          <li>Đơn hàng</li>
+          <li>Sản phẩm</li>
+          <li>Khách hàng</li>
+          <li>Doanh thu</li>
+          <li>Đánh giá</li>
+          <li>Thống kê</li>
+          <li>Cài đặt</li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>
